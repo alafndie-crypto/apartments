@@ -1,1 +1,31 @@
-
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-java@v3
+        with:
+          distribution: temurin
+          java-version: '11'
+      - uses: android-actions/setup-android@v2
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - name: Extract and Build
+        run: |
+          unzip apk_project.zip
+          npm install -g cordova@12
+          cordova create build_app com.salah.apartments "apartments"
+          cp apk_project/config.xml build_app/config.xml
+          cp apk_project/www/index.html build_app/www/index.html
+          cd build_app
+          cordova platform add android@12
+          cordova build android --debug
+      - uses: actions/upload-artifact@v3
+        with:
+          name: APK
+          path: build_app/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+          
