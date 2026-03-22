@@ -23,7 +23,7 @@ jobs:
           unzip apk_project.zip
           npm install -g cordova
           cordova create build_app com.salah.apartments "apartments"
-          cp apk_project/config.xml build_app/config.xml
+          cp config.xml build_app/config.xml
           cp apk_project/www/index.html build_app/www/index.html
           cd build_app
           cordova platform add android
